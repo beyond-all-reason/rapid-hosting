@@ -9,7 +9,7 @@ WORKDIR /src
 RUN CGO_ENABLED=0 go build -trimpath -ldflags "-s -w" -o /rclone .
 
 # Base application image with all dependencies
-FROM node:26.15.0-trixie-slim@sha256:d1bc497dd8ceb2b022365a924f667bca16d1cfe64079911ede70f426a8346818 AS base
+FROM node:26.15.1-trixie-slim@sha256:733cc443cf6497f7bbaa3e522c0367f36a806b53713eae68cbc28bfbc5e8849b AS base
 ARG RAPIDTOOLS_DEB=https://github.com/beyond-all-reason/RapidTools/releases/download/v0.3.1/rapidtools_0.3.1-0%2Bdebian13_amd64.deb
 
 RUN apt-get update \
